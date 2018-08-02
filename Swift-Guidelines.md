@@ -45,7 +45,7 @@ s ?? "Goodbye" // Goodbye
 ``` 
 **Protocol Conformance**
 
-Preferred:
+Preferred: In particular, when adding protocol conformance to a model, prefer adding a separate extension for the protocol methods. This keeps the related methods grouped together with the protocol and can simplify instructions to add a protocol to a class with its associated methods.
 
 ``` Swift
 class MyViewController: UIViewController {
