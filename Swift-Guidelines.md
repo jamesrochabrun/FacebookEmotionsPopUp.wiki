@@ -30,11 +30,11 @@ Overloading for other literal convertible protocols enables a broad coverage of 
 
 Preferred: Avoid force unwrapping in production code.
 
-**### Implicitly Unwrapped Optionals**
+**Implicitly Unwrapped Optionals**
 
 You will often see variable marked as ! such as UIView! however this are still optionals that are automatically force unwrapped when you use them, we know that force unwrapping a value is dangerous so why Implicitly unwrapped optional are even an option? the sole reason is to make interoperability with Objective-C and C easier this is mostly because you are calling Objective-C code that hasn't been audited for nullability.
 
-Preferred: Because Implicit Unwrapped Optionals can be nil they should be treated still as optionals, you can still use most of the unwrap techniques like optional-chaining, nil-coalescing, if let, map.
+_**Preferred: Because Implicit Unwrapped Optionals can be nil they should be treated still as optionals, you can still use most of the unwrap techniques like optional-chaining, nil-coalescing, if let, map. **_
 
 ``` Swift
 var s: String! = "Hello"
@@ -43,8 +43,25 @@ if let s = s { print(s) }
 s = nil
 s ?? "Goodbye" // Goodbye
 ``` 
+**Protocol Conformance**
 
+Preferred:
 
+``` Swift
+class MyViewController: UIViewController {
+  // class stuff here
+}
+
+// MARK: - UITableViewDataSource
+extension MyViewController: UITableViewDataSource {
+  // table view data source methods
+}
+
+// MARK: - UIScrollViewDelegate
+extension MyViewController: UIScrollViewDelegate {
+  // scroll view delegate methods
+}
+``` 
 
 
 
