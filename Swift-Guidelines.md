@@ -62,6 +62,49 @@ extension MyViewController: UIScrollViewDelegate {
   // scroll view delegate methods
 }
 ``` 
+**Performance and Efficiency**
+
+## Minimal Imports
+
+_**Preferred: Keep imports minimal. For example, don't import UIKit when importing Foundation will suffice.**_
+
+## Improving Build time
+
+///Reference https://developer.apple.com/videos/play/wwdc2018/408/
+
+### Type Inference
+
+Use Explicit types for complex properties
+
+Preferred:
+
+``` Swift
+struct ContrivedExample {
+ var bigNumber: Double = [4, 3, 2].reduce(1) { /// declaring the type in a property is also good practice
+    soFar, next in
+    pow(next, soFar)
+  }
+}
+``` 
+### Limiting your Objective-C/Swift Interface
+
+Use private when possible
+
+Preferred:
+
+``` Swift
+class MainViewController: UIViewController {
+  @IBOutlet private var statusField: UITextField!
+}
+
+@objc private func keyboardWillShow(_: Notification) {
+  // Important keyboard setup code here
+}
+``` 
+
+
+
+
 
 
 
