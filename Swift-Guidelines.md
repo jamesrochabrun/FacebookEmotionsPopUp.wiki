@@ -26,4 +26,26 @@ func !?<T: ExpressibleByIntegerLiteral>(wrapped: T?, failureText: @autoclosure (
 let a = "20"
 let b = Int(a) !? "Expecting integer, got \(a)"
 ``` 
+Overloading for other literal convertible protocols enables a broad coverage of types that can be defaulted, you can use the same logic for array and strings for example by changing the protocol conformance of the generic type for _ExpressibleByArrayLiteral_ or _ExpressibleByStringLiteral_ and also changing the return value for something like [] or "".
+
+Preferred: Avoid force unwrapping in production code.
+
+**### Implicitly Unwrapped Optionals**
+
+You will often see variable marked as ! such as UIView! however this are still optionals that are automatically force unwrapped when you use them, we know that force unwrapping a value is dangerous so why Implicitly unwrapped optional are even an option? the sole reason is to make interoperability with Objective-C and C easier this is mostly because you are calling Objective-C code that hasn't been audited for nullability.
+
+Preferred: Because Implicit Unwrapped Optionals can be nil they should be treated still as optionals, you can still use most of the unwrap techniques like optional-chaining, nil-coalescing, if let, map.
+
+``` Swift
+var s: String! = "Hello"
+s?.isEmpty // Optional(false)
+if let s = s { print(s) }
+s = nil
+s ?? "Goodbye" // Goodbye
+``` 
+
+
+
+
+
 
